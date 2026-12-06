@@ -204,7 +204,7 @@ def command() -> tuple[str, ...]:
 def _frame(colour: str, title: str, mode: Mode, auto: bool) -> str:
     border = _themed(auto, mode, lambda mode: unexpanded(theme.colour(colour, mode)))
     return (
-        f'display-popup -E -b rounded -S "fg={border}" -T {_argument(literal(title))} '
+        f'display-popup -E -b rounded -S "fg={border}" -T {_argument(literal(f" {title} "))} '
         f"-x {_argument(f'#{{E:{POPUP_X}}}')} -y {_argument(f'#{{E:{POPUP_Y}}}')}"
     )
 

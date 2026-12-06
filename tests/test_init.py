@@ -29,7 +29,7 @@ THEME_REPORTS = {"dark": b"\x1b[?997;1n", "light": b"\x1b[?997;2n"}
 LEAVES = "switch-client -T root"
 OPENS = "switch-client -T root, then a popup"
 SEARCHES = "switch-client -T root, then the search"
-SEARCH = f"╭─{BOLT} tools".encode()
+SEARCH = f"╭─ {BOLT} tools ─".encode()
 FOREGROUND_RE = re.compile(rb"\x1b\[38;2;(\d+);(\d+);(\d+)m")
 LEFT_ENDS = "#[norange default]"
 AWKWARD = [
@@ -248,7 +248,7 @@ class Client:
 
     def border(self, title: str) -> str:
         """The colour of the popup border drawn before `title`."""
-        drawn = wait_for(lambda: self.output.find(f"╭─{title}".encode()) + 1)
+        drawn = wait_for(lambda: self.output.find(f"╭─ {title} ─".encode()) + 1)
         *_, colour = FOREGROUND_RE.finditer(self.output, 0, drawn)
         return "#" + "".join(f"{int(part):02x}" for part in colour.groups())
 
@@ -540,7 +540,7 @@ def test_titles_commands_and_env_reach_the_tool_as_written(server, client, tmp_p
     open_tool(client, "g")
     lines = (*AWKWARD, f"pre-{value}", "")
     assert wait_for(lambda: out.exists() and out.read_text()) == "".join(f"[{a}]\n" for a in lines)
-    wait_for(lambda: f"╭─# {title}".encode() in client.output)
+    wait_for(lambda: f"╭─ # {title} ─".encode() in client.output)
     client.press("Enter")
     assert client.reaches_the_pane()
 
