@@ -244,6 +244,15 @@ The colours are Catppuccin Latte when the terminal is light, and Macchiato when 
 | `hotbar search --pane PANE --client CLIENT [--config PATH]` | The search, which `/` runs in its popup. It's not meant to be run by hand |
 | `hotbar --version` | Print the version |
 
+### Used by tmuxkit
+
+[tmuxkit](https://github.com/wmxscott/tmuxkit) calls these commands:
+
+- `hotbar init`
+- `hotbar --version`
+
+They change only in a major version of hotbar. CI runs `tmuxkit selftest` against every change, with this checkout's `hotbar` first on `PATH`.
+
 ## Coming from herdr-launchpad
 
 hotbar replaces [herdr-launchpad](https://github.com/wmxscott/herdr-launchpad) for tmux. The config stays TOML, and most of it moves over by hand; there's no converter.
