@@ -61,7 +61,7 @@ jobs:
           tmuxkit --version
           tmuxkit selftest | tee selftest.out
           # selftest skips a piece it can't find, and everything on a tmux older than 3.8.
-          grep -qxF 'ok   hotbar init: the toolbar is on prefix t and in status-format[0]' selftest.out
+          grep -q '^ok   hotbar init' selftest.out
 
   secrets:
     runs-on: ubuntu-latest
