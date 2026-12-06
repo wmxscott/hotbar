@@ -149,7 +149,7 @@ LAUNCH = toolbar.unexpanded(toolbar.quoted(toolbar.LAUNCH))
 
 def test_a_centred_popup_in_the_tools_colour_with_its_title_and_size_in_the_panes_folder():
     assert toolbar.popup(LAZYGIT, "dark", auto=False) == (
-        f'display-popup -E -b rounded -S "fg=##a6da95" -T "\ue702 lazygit" {CENTRE} '
+        f'display-popup -E -b rounded -S "fg=##a6da95" -T " \ue702 lazygit " {CENTRE} '
         '-w "80%" -h "80%" '
         f'-d "##{{pane_current_path}}" /bin/sh -c {LAUNCH} hotbar #{{q/a:client_name}} "lazygit"'
     )
@@ -174,7 +174,7 @@ def test_a_popup_title_and_command_reach_tmux_as_written():
         LAZYGIT, icon="#", title='it\'s "a" 5% ;$X', command=("sh", "-c", "echo $HOME; #x")
     )
     popup = toolbar.popup(tool, "dark", auto=False)
-    assert ' -T "######## it\'s \\"a\\" 5##{a:37} ;\\$X" ' in popup
+    assert ' -T " ######## it\'s \\"a\\" 5##{a:37} ;\\$X " ' in popup
     assert popup.endswith(' "sh" "-c" "echo \\$HOME; ##x"')
 
 
@@ -285,7 +285,7 @@ def test_install_binds_slash_to_search_the_config_it_loaded():
 
 
 SEARCH = (
-    f'display-popup -E -b rounded -S "fg=##8087a2" -T "\uf0e7 tools" {CENTRE} '
+    f'display-popup -E -b rounded -S "fg=##8087a2" -T " \uf0e7 tools " {CENTRE} '
     "-w #{?#{e|>:24,#{client_width}},#{client_width},24} "
     "-h #{?#{e|>:6,#{client_height}},#{client_height},6} "
     '"/bin/hotbar" "search" "--config" "/c.toml" --pane #{pane_id} --client #{q/a:client_name}'
